@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Năm câu SQL đủ để người quản lý tự hỏi dữ liệu bán hàng</title><meta name="description" content="Năm câu SQL cho người quản lý không biết code: xem, lọc, cộng theo nhóm, xếp hạng và tìm khách mua lại, kèm bảng thực hành và ba cái bẫy hay gặp."><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://notfullyet.com/tu-hoc-sql-voi-nguoi-quan-ly.html"><link rel="alternate" type="application/atom+xml" href="https://notfullyet.com/feed.xml" title="NFY ♪♫♬♭♯♩♮♫♪° - RSS"><link rel="alternate" type="application/json" href="https://notfullyet.com/feed.json" title="NFY ♪♫♬♭♯♩♮♫♪° - JSON"><meta property="og:title" content="Tự học SQL với người quản lý"><meta property="og:image" content="https://notfullyet.com/media/posts/52/sql-cho-nguoi-quan-ly.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:site_name" content="Not Fully Yet – Hành trình cùng con tự kỷ &amp; vibe code"><meta property="og:description" content="Năm câu SQL cho người quản lý không biết code: xem, lọc, cộng theo nhóm, xếp hạng và tìm khách mua lại, kèm bảng thực hành và ba cái bẫy hay gặp."><meta property="og:url" content="https://notfullyet.com/tu-hoc-sql-voi-nguoi-quan-ly.html"><meta property="og:type" content="article"><link rel="stylesheet" href="https://notfullyet.com/assets/css/style.css?v&#x3D;96595129e9785ed8249f64987616d233"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://notfullyet.com/tu-hoc-sql-voi-nguoi-quan-ly.html"},"headline":"Tự học SQL với người quản lý","datePublished":"2026-12-10T21:14+07:00","dateModified":"2026-12-10T21:24+07:00","image":{"@type":"ImageObject","url":"https://notfullyet.com/media/posts/52/sql-cho-nguoi-quan-ly.jpg","height":900,"width":1600},"description":"Năm câu SQL cho người quản lý không biết code: xem, lọc, cộng theo nhóm, xếp hạng và tìm khách mua lại, kèm bảng thực hành và ba cái bẫy hay gặp.","author":{"@type":"Person","name":"thehill137","url":"https://notfullyet.com/authors/viet-tran/"},"publisher":{"@type":"Organization","name":"thehill137","logo":{"@type":"ImageObject","url":"https://notfullyet.com/media/website/NFY-Logo.png","height":1024,"width":1024}}}</script><noscript><style>img[loading] {
+                    opacity: 1;
+                }</style></noscript><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W3V4FRPK');</script></head><body class="post-template"><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3V4FRPK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><header class="top js-header"><a class="logo" href="https://notfullyet.com/"><img src="https://notfullyet.com/media/website/NFY-Logo.png" alt="NFY ♪♫♬♭♯♩♮♫♪°" width="1024" height="1024"></a><nav class="navbar js-navbar"><button class="navbar__toggle js-toggle" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><span class="navbar__toggle-box"><span class="navbar__toggle-inner">Menu</span></span></button><ul class="navbar__menu"><li><a href="https://notfullyet.com/tags/kien-thuc/" title="Kiến thức" target="_self">Kiến thức</a></li><li><a href="https://notfullyet.com/tags/dong-hanh/" target="_self">Đồng Hành</a></li><li><a href="https://notfullyet.com/lich-su.html" target="_self">Lịch sử</a></li><li><a href="https://notfullyet.com/tags/du-lieu-cong-nghe/" target="_self">Data &amp; Tech</a></li></ul></nav></header><main class="post"><article class="content"><div class="hero"><header class="hero__content"><div class="wrapper"><h1>Tự học SQL với người quản lý</h1><div class="feed__meta content__meta"><a href="https://notfullyet.com/authors/viet-tran/" class="feed__author">thehill137</a> <time datetime="2026-12-10T21:14" class="feed__date">tháng 12 10, 2026</time></div></div></header><figure class="hero__image"><div class="hero__image-wrapper"><img src="https://notfullyet.com/media/posts/52/sql-cho-nguoi-quan-ly.jpg" srcset="https://notfullyet.com/media/posts/52/responsive/sql-cho-nguoi-quan-ly-xs.webp 640w, https://notfullyet.com/media/posts/52/responsive/sql-cho-nguoi-quan-ly-sm.webp 768w, https://notfullyet.com/media/posts/52/responsive/sql-cho-nguoi-quan-ly-md.webp 1024w, https://notfullyet.com/media/posts/52/responsive/sql-cho-nguoi-quan-ly-lg.webp 1366w, https://notfullyet.com/media/posts/52/responsive/sql-cho-nguoi-quan-ly-xl.webp 1600w, https://notfullyet.com/media/posts/52/responsive/sql-cho-nguoi-quan-ly-2xl.webp 1920w" sizes="88vw" loading="eager" height="900" width="1600" alt="Ngăn kéo phiếu bản quyền ở Thư viện Quốc hội Mỹ, ảnh của Michael Holley (Swtpc6800)"></div></figure></div><div class="entry-wrapper content__entry"><div><p>Năm câu SQL mà người quản lý dữ liệu như tôi muốn mọi trưởng nhóm đều biết, mỗi câu một dòng chữ, đủ để một người quản lý không biết code tự đếm, tự lọc, tự cộng dữ liệu bán hàng mà không phải chờ ai kéo số giúp. Bài đi qua từng câu trên một bảng 14 đơn hàng giả định, kèm một máy dựng câu hỏi để bạn bấm thử, ba cái bẫy hay gặp và chỗ chạy thử miễn phí.</p><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap&subset=vietnamese"><style>html:has(.sl){overflow-x:clip}
+.content:has(.sl){overflow:clip}
+.sl.sl-sql-cho-nguoi-quan-ly{--sl-top:0px;--sl-bg:#0E0E0E;--sl-surface:#181818;--sl-ink:#F5F5F0;--sl-text:#D6D6D0;--sl-mut:#9A9A93;--sl-line:#2A2A2A;--sl-acc:#D7F25C;--sl-acc2:#5CC8F2;--sl-soft:#202020;--sl-head:'IBM Plex Sans',system-ui,sans-serif;--sl-body:'Literata',Georgia,serif;--sl-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  position:relative;left:50%;width:100vw;margin:0 0 0 -50vw;background:var(--sl-bg);color:var(--sl-text);font-family:var(--sl-body);font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased;padding:0 0 80px}
+.sl.sl-sql-cho-nguoi-quan-ly *,.sl.sl-sql-cho-nguoi-quan-ly *::before,.sl.sl-sql-cho-nguoi-quan-ly *::after{box-sizing:border-box}
+.sl.sl-sql-cho-nguoi-quan-ly h2,.sl.sl-sql-cho-nguoi-quan-ly h3,.sl.sl-sql-cho-nguoi-quan-ly p,.sl.sl-sql-cho-nguoi-quan-ly ul,.sl.sl-sql-cho-nguoi-quan-ly ol,.sl.sl-sql-cho-nguoi-quan-ly li,.sl.sl-sql-cho-nguoi-quan-ly figure,.sl.sl-sql-cho-nguoi-quan-ly figcaption,.sl.sl-sql-cho-nguoi-quan-ly blockquote,.sl.sl-sql-cho-nguoi-quan-ly pre,.sl.sl-sql-cho-nguoi-quan-ly table,.sl.sl-sql-cho-nguoi-quan-ly th,.sl.sl-sql-cho-nguoi-quan-ly td{margin:0;padding:0;border:0;background:none;font-style:normal;text-align:left;color:inherit;letter-spacing:normal;text-transform:none}
+.sl.sl-sql-cho-nguoi-quan-ly h2,.sl.sl-sql-cho-nguoi-quan-ly h3{font-family:var(--sl-head);color:var(--sl-ink);font-weight:600;line-height:1.18}
+.sl.sl-sql-cho-nguoi-quan-ly h2::before,.sl.sl-sql-cho-nguoi-quan-ly h2::after,.sl.sl-sql-cho-nguoi-quan-ly h3::before,.sl.sl-sql-cho-nguoi-quan-ly h3::after,.sl.sl-sql-cho-nguoi-quan-ly blockquote::before,.sl.sl-sql-cho-nguoi-quan-ly blockquote::after{content:none!important;display:none!important}
+.sl.sl-sql-cho-nguoi-quan-ly ul,.sl.sl-sql-cho-nguoi-quan-ly ol{list-style:none}
+.sl.sl-sql-cho-nguoi-quan-ly li::before{content:none}
+.sl.sl-sql-cho-nguoi-quan-ly a{color:inherit!important;text-decoration:underline;text-decoration-color:var(--sl-acc);text-underline-offset:3px;text-decoration-thickness:1px}
+.sl.sl-sql-cho-nguoi-quan-ly a:hover{text-decoration-thickness:2px}
+.sl.sl-sql-cho-nguoi-quan-ly button,.sl.sl-sql-cho-nguoi-quan-ly select{font:inherit;height:auto;line-height:1.3;margin:0;border-radius:0;box-shadow:none;text-transform:none;letter-spacing:normal;cursor:pointer;color:inherit}
+.sl.sl-sql-cho-nguoi-quan-ly button{background:none;border:0;padding:0}
+.sl.sl-sql-cho-nguoi-quan-ly code{font-family:var(--sl-mono);font-size:.82em;background:var(--sl-soft);border:1px solid var(--sl-line);padding:.05em .35em;border-radius:3px;color:var(--sl-ink);word-break:break-word}
+.sl.sl-sql-cho-nguoi-quan-ly :focus-visible{outline:2px solid var(--sl-acc);outline-offset:3px}
+.sl.sl-sql-cho-nguoi-quan-ly img{max-width:100%;height:auto;display:block}
+.sl.sl-sql-cho-nguoi-quan-ly em{font-style:italic}
+.sl.sl-sql-cho-nguoi-quan-ly strong{color:var(--sl-ink);font-weight:600}
+
+/* khung */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-col{max-width:700px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-col > * + *{margin-top:1.15em}
+
+/* hero */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-hero{padding:72px 0 40px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-kick{font-family:var(--sl-mono);font-size:13px;letter-spacing:.08em;color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-h1{font-family:var(--sl-head);font-weight:600;color:var(--sl-ink);font-size:clamp(36px,4.4vw,60px);line-height:1.06;letter-spacing:-.02em;margin-top:16px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-h1 span{color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-dek{font-size:19px;line-height:1.62;margin-top:22px;max-width:540px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-by{font-family:var(--sl-mono);font-size:12.5px;color:var(--sl-mut);margin-top:26px;display:flex;flex-wrap:wrap;gap:4px 18px}
+
+/* cửa sổ truy vấn */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-win{background:#121212;border:1px solid #333;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(215,242,92,.18)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-winbar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #2c2c2c;font-family:var(--sl-mono);font-size:12px;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-winbar i{width:10px;height:10px;border-radius:50%;background:#3a3a3a;display:block}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-winbar b{font-weight:400;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-winbar .sl-run{white-space:nowrap;flex-shrink:0;margin-left:auto;font-family:var(--sl-mono);font-size:12px;border:1px solid var(--sl-acc);color:var(--sl-acc);padding:4px 10px;border-radius:4px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-winbar .sl-run:hover{background:var(--sl-acc);color:#0E0E0E}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-qtext{font-family:var(--sl-mono);font-size:15px;line-height:1.7;color:var(--sl-ink);padding:18px 20px 16px;min-height:168px;white-space:pre-wrap;word-break:break-word}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-qtext .sl-kw{color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-qtext .sl-fn{color:var(--sl-acc2)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-qtext .sl-str{color:#F2B98C}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-caret{display:inline-block;width:8px;height:1.1em;background:var(--sl-acc);vertical-align:-3px;margin-left:1px;animation:sl-blink 1s steps(1) infinite}
+@keyframes sl-blink{50%{opacity:0}}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res{border-top:1px solid #2c2c2c;padding:14px 20px 18px;font-family:var(--sl-mono);font-size:13.5px;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res.sl-on{opacity:1;transform:none}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res table{width:100%!important;max-width:none!important;display:table;border-collapse:collapse}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res th{color:var(--sl-mut);font-weight:400;padding:4px 0;border-bottom:1px solid #2c2c2c;font-size:12px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res td{padding:5px 0;color:var(--sl-text);border-bottom:1px dashed #262626}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res td:last-child,.sl.sl-sql-cho-nguoi-quan-ly .sl-res th:last-child{text-align:right}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-res tr.sl-top td{color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-resnote{margin-top:10px;color:var(--sl-mut);font-size:12px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bignum{display:flex;align-items:baseline;gap:14px;margin-top:22px;font-family:var(--sl-head)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bignum strong{font-size:clamp(64px,8vw,104px);line-height:.9;color:var(--sl-acc);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bignum span{font-size:14px;color:var(--sl-mut);line-height:1.45;max-width:230px}
+
+/* phần */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-sec{padding:84px 0 0}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-sechead{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:end;border-top:1px solid var(--sl-line);padding-top:28px;margin-bottom:34px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-stat{font-family:var(--sl-head);color:var(--sl-acc);font-weight:600;font-size:clamp(56px,7vw,92px);line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-stat small{display:block;font-size:13px;letter-spacing:0;font-weight:400;color:var(--sl-mut);margin-top:12px;line-height:1.45;font-family:var(--sl-mono)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-n{font-family:var(--sl-mono);font-size:13px;color:var(--sl-mut);letter-spacing:.06em}
+.sl.sl-sql-cho-nguoi-quan-ly h2{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.015em;margin-top:8px}
+.sl.sl-sql-cho-nguoi-quan-ly h3{font-size:21px;margin-top:2em!important}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-body{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-side{font-family:var(--sl-head);font-size:14px;line-height:1.55;color:var(--sl-mut);position:sticky;top:calc(var(--sl-top) + 28px);align-self:start}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-indent{margin-left:348px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-side p + p{margin-top:12px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-side strong{color:var(--sl-text)}
+
+/* khối code */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-code{position:relative;background:var(--sl-surface);border:1px solid var(--sl-line);border-left:3px solid var(--sl-acc);border-radius:4px;margin-top:1.3em}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-code pre{font-family:var(--sl-mono);font-size:14.5px;line-height:1.65;color:var(--sl-ink);padding:16px 18px;overflow-x:auto;white-space:pre}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-code .sl-cap{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--sl-line);padding:8px 12px 8px 18px;font-family:var(--sl-mono);font-size:12px;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-copy{font-family:var(--sl-mono);font-size:12px;border:1px solid #3a3a3a;padding:3px 9px;border-radius:3px;color:var(--sl-text)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-copy:hover{border-color:var(--sl-acc);color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-kw{color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-fn{color:var(--sl-acc2)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-str{color:#F2B98C}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-cm{color:#7d7d77}
+
+/* bảng dữ liệu */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-tscroll{overflow-x:auto;margin-top:1.3em;border:1px solid var(--sl-line);border-radius:4px;-webkit-overflow-scrolling:touch}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-data{width:100%;border-collapse:collapse;font-family:var(--sl-mono);font-size:13.5px;min-width:560px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-data th{font-weight:500;color:var(--sl-acc);background:var(--sl-surface);padding:9px 12px;border-bottom:1px solid var(--sl-line);white-space:nowrap}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-data td{padding:7px 12px;border-bottom:1px solid #1f1f1f;color:var(--sl-text);white-space:nowrap}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-data td.sl-r,.sl.sl-sql-cho-nguoi-quan-ly .sl-data th.sl-r{text-align:right}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-data tbody tr:hover td{background:#151515}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-hint{font-family:var(--sl-mono);font-size:12px;color:var(--sl-mut);margin-top:8px}
+
+/* năm câu */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five{margin-top:1.4em;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five > li{min-width:0}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five > li{border:1px solid var(--sl-line);background:var(--sl-surface);padding:20px 22px;border-radius:4px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five > li > p:first-child{font-family:var(--sl-head);font-weight:600;color:var(--sl-ink);font-size:18px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five > li > p:first-child span{font-family:var(--sl-mono);color:var(--sl-acc);font-weight:500;margin-right:10px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five > li > p + p{margin-top:8px;font-size:16.5px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five .sl-code{margin-top:12px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five .sl-mini{margin-top:10px;font-family:var(--sl-mono);font-size:13px;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-five .sl-mini b{color:var(--sl-acc2);font-weight:500}
+
+/* ảnh */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-fig{margin-top:1.6em}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-fig img{width:100%;border-radius:3px;filter:saturate(.85)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-fig figcaption{font-family:var(--sl-head);font-size:13px;line-height:1.5;color:var(--sl-mut);margin-top:10px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-fig figcaption a{color:var(--sl-mut)!important}
+
+/* máy dựng câu hỏi */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-lab{margin-top:1.6em;border:1px solid #333;border-radius:8px;background:#121212;overflow:hidden}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-labhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #2c2c2c;font-family:var(--sl-mono);font-size:12.5px;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-labhead b{color:var(--sl-acc);font-weight:500}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-labgrid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl{padding:18px;border-right:1px solid #2c2c2c;display:grid;gap:14px;align-content:start}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl label{display:block;font-family:var(--sl-mono);font-size:12px;color:var(--sl-mut);margin-bottom:5px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl label b{color:var(--sl-acc);font-weight:500;margin-right:6px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl select{width:100%;background:#1b1b1b;border:1px solid #3a3a3a;color:var(--sl-ink);padding:8px 10px;border-radius:4px;font-family:var(--sl-head);font-size:15px;appearance:auto}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl select:hover{border-color:#5a5a5a}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-out{padding:18px 20px;min-width:0}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-out pre{font-family:var(--sl-mono);font-size:14px;line-height:1.65;color:var(--sl-ink);white-space:pre-wrap;word-break:break-word;background:#0c0c0c;border:1px solid #262626;border-radius:4px;padding:14px 16px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-family:var(--sl-mono);font-size:12px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-flow li{border:1px solid #333;border-radius:3px;padding:4px 8px;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-flow li b{color:var(--sl-ink);font-weight:500}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-flow li.sl-act{border-color:var(--sl-acc2);color:var(--sl-acc2)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-flow li.sl-act b{color:var(--sl-acc2)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-flow li.sl-off{opacity:.4}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bars{margin-top:16px;display:grid;gap:8px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bar{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) auto;gap:10px;align-items:center;font-family:var(--sl-mono);font-size:13px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bar span:first-child{color:var(--sl-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bar i{display:block;height:16px;background:var(--sl-acc);border-radius:0 2px 2px 0;transition:width .45s ease;min-width:2px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-bar span:last-child{text-align:right;color:var(--sl-ink);font-variant-numeric:tabular-nums}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-empty{font-family:var(--sl-mono);font-size:13px;color:var(--sl-mut);padding:8px 0}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-sheet{margin-top:16px;font-family:var(--sl-mono);font-size:12.5px;color:var(--sl-mut);line-height:1.6}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-sheet code{display:block;margin-top:6px;padding:8px 10px;white-space:pre-wrap;font-size:13px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-sheet .sl-warn{color:#F2B98C}
+
+/* thứ tự máy đọc */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-order{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:1.5em;counter-reset:sl-o}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-order li{border-top:3px solid var(--sl-acc2);background:var(--sl-surface);padding:12px 10px 14px;font-family:var(--sl-head);font-size:13.5px;line-height:1.4;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-order li b{display:block;font-family:var(--sl-mono);font-size:14px;color:var(--sl-ink);font-weight:500;margin-bottom:4px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-order li.sl-sel{border-top-color:var(--sl-acc)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-order li.sl-sel b{color:var(--sl-acc)}
+
+/* bẫy */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-traps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:1.6em}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-trap{border:1px solid var(--sl-line);padding:20px;border-radius:4px;background:var(--sl-surface)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-trap .sl-tn{font-family:var(--sl-head);font-size:44px;font-weight:600;color:var(--sl-acc);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-trap .sl-tn s{color:var(--sl-mut);text-decoration-thickness:2px;font-size:.6em;margin-right:8px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-trap h3{font-size:18px;margin-top:14px!important}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-trap p{font-size:15.5px;line-height:1.62;margin-top:8px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-trap code{font-size:.8em}
+
+/* prompt */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-prompt{border:1px dashed #444;padding:18px 20px;margin-top:1.3em;font-family:var(--sl-mono);font-size:14px;line-height:1.7;color:var(--sl-ink);border-radius:4px;white-space:pre-wrap}
+
+/* kết */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-end{margin-top:56px;font-size:20px;font-style:italic;color:var(--sl-ink);line-height:1.6}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-sign{margin-top:14px;font-family:var(--sl-mono);font-size:14px;color:var(--sl-mut)}
+
+/* nguồn */
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src{margin-top:80px;border-top:1px solid var(--sl-line);padding-top:30px;font-family:var(--sl-head);font-size:14px;line-height:1.6;color:var(--sl-mut)}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src h2{font-size:20px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src ol{margin-top:14px;display:grid;gap:7px;counter-reset:sl-s}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src ol li{counter-increment:sl-s;padding-left:30px;position:relative}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src ol li::before{content:counter(sl-s)"."!important;position:absolute;left:0;top:0;font-family:var(--sl-mono);color:var(--sl-acc);font-size:13px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src a{color:var(--sl-text)!important;word-break:break-word}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src h3{font-size:16px}
+.sl.sl-sql-cho-nguoi-quan-ly .sl-src p{margin-top:10px}
+
+@media (max-width:860px){
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-hgrid,.sl.sl-sql-cho-nguoi-quan-ly .sl-sechead,.sl.sl-sql-cho-nguoi-quan-ly .sl-body,.sl.sl-sql-cho-nguoi-quan-ly .sl-labgrid{grid-template-columns:minmax(0,1fr)}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-hgrid{gap:40px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-sechead{gap:18px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-body{gap:24px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-side{border-left:2px solid var(--sl-line);padding-left:14px;position:static}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-indent{margin-left:0}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl{border-right:0;border-bottom:1px solid #2c2c2c;grid-template-columns:1fr 1fr}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-order{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-traps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .sl.sl-sql-cho-nguoi-quan-ly{font-size:17px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-wrap{padding:0 18px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-hero{padding:44px 0 48px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-qtext{font-size:13.5px;padding:14px 14px;min-height:150px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-res{padding:12px 14px 14px;font-size:12.5px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl{gap:12px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-ctrl select{font-size:14px;padding:7px 6px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-order{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-bar{grid-template-columns:minmax(0,84px) minmax(0,1fr) auto;font-size:12px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-code pre{font-size:13px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-five > li{padding:16px 14px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-sec{padding-top:64px}
+  .sl.sl-sql-cho-nguoi-quan-ly .sl-out{padding:16px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sl.sl-sql-cho-nguoi-quan-ly *{animation:none!important;transition:none!important}
+}</style><article class="sl sl-sql-cho-nguoi-quan-ly" id="sl-sql-cho-nguoi-quan-ly"><header class="sl-hero"><div class="sl-wrap sl-hgrid"><div><p class="sl-kick">DATA &amp; TECH · DỮ LIỆU</p><p class="sl-h1">Năm câu SQL đủ để người quản lý <span>tự hỏi</span> dữ liệu bán hàng</p><p class="sl-dek">Tôi quản lý dữ liệu. Ngày nào cũng có người nhắn hỏi tuần này kênh nào bán được nhiều nhất, rồi chờ tôi tới sáng mai. Phần lớn câu hỏi kiểu đó chỉ cần năm câu lệnh, và người hỏi hoàn toàn tự viết được.</p><p class="sl-by"><span>Một người quản lý dữ liệu</span><span>10/12/2026</span><span>khoảng 11 phút đọc</span></p></div><div><div class="sl-win" aria-label="Cửa sổ truy vấn minh họa"><div class="sl-winbar"><i></i><i></i><i></i><b>don_hang · tháng 11 (giả định)</b><button type="button" class="sl-run" id="sl-replay">Chạy lại ▸</button></div><div class="sl-qtext" id="sl-qtext" aria-live="off"></div><div class="sl-res" id="sl-res"><table><thead><tr><th scope="col">kenh</th><th scope="col">doanh_thu (nghìn đ)</th></tr></thead><tbody><tr class="sl-top"><td>Shopee</td><td>2.520</td></tr><tr><td>Cửa hàng</td><td>2.400</td></tr><tr><td>Website</td><td>1.200</td></tr></tbody></table><p class="sl-resnote">3 dòng · đọc 14 đơn</p></div></div><div class="sl-bignum"><strong>5</strong><span>câu lệnh: xem, lọc, cộng theo nhóm, xếp hạng, giữ lại nhóm đủ điều kiện</span></div></div></div></header><section class="sl-sec" aria-labelledby="sl-h-1"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">16:00<small>giờ một câu hỏi số liệu tới bàn tôi<br>(cảnh dựng để minh họa)</small></p><div><p class="sl-n">01 / VÌ SAO TÔI VIẾT BÀI NÀY</p><h2 id="sl-h-1">Một câu hỏi nhỏ, chờ tới sáng hôm sau</h2></div></div><div class="sl-body"><aside class="sl-side"><p><strong>SQL</strong> đọc là "ét-kiu-eo" hoặc "si-quồ". Viết tắt của Structured Query Language, ngôn ngữ để hỏi dữ liệu nằm trong bảng.</p><p>Bài này dùng cú pháp của BigQuery. MySQL, PostgreSQL, SQL Server gần như giống hệt ở năm câu cơ bản.</p></aside><div class="sl-col"><p>Bốn giờ chiều, một trưởng nhóm nhắn tôi xin một con số: tháng này kênh nào mang về nhiều doanh thu nhất. Tôi đang dở việc khác, hẹn sáng mai. Sáng mai có số, anh ấy đọc xong lại nảy ra câu hỏi thứ hai: thế bỏ đơn sỉ ra thì sao? Lại nhắn, lại chờ.</p><p>Chuyện này không phải lỗi của ai. Câu hỏi của người quản lý thường nhỏ và đến liên tục, còn người làm dữ liệu thì có việc lớn hơn. Cái nghẽn nằm ở chỗ mỗi câu hỏi bé tí đều phải đi qua một người khác, và người đó thường là tôi.</p><p>Nên tôi viết lại năm câu SQL mà tôi muốn mọi người quản lý trong công ty đều biết. Không ai cần thành kỹ sư dữ liệu, chỉ cần đủ để tự đếm và tự cộng những con số mình cần. Câu hỏi nhỏ được trả lời ngay lúc đang nghĩ, còn đội dữ liệu có thời gian cho những việc lớn hơn.</p><p>SQL không mới. Năm 1974, hai nhà nghiên cứu của IBM ở San Jose là Donald Chamberlin và Raymond Boyce công bố một ngôn ngữ tên SEQUEL, viết cho dự án cơ sở dữ liệu System R. Tên sau đó rút thành SQL vì vướng nhãn hiệu. Năm 1986 nó thành chuẩn ANSI, năm 1987 thành chuẩn ISO. Năm mươi năm sau, trong khảo sát lập trình viên Stack Overflow 2025, 58,6% người trả lời nói họ có dùng SQL, đứng thứ ba sau JavaScript và HTML/CSS.</p><p>Đó cũng là lý do tôi luôn khuyên học SQL trước mọi công cụ báo cáo: công cụ vài năm lại đổi, còn thứ sống được năm mươi năm thì học một lần dùng được rất lâu. Và câu lệnh SQL đọc gần giống tiếng Anh, nên người không biết code vẫn đoán được nó làm gì.</p></div></div></div></section><section class="sl-sec" aria-labelledby="sl-h-2"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">14<small>dòng trong bảng don_hang<br>(dữ liệu giả định)</small></p><div><p class="sl-n">02 / BẢNG ĐỂ TẬP</p><h2 id="sl-h-2">Một bảng là một ngăn kéo phiếu</h2></div></div><div class="sl-body"><aside class="sl-side"><p>Tên bảng và tên cột viết liền, không dấu, nối bằng gạch dưới: <code>don_hang</code>, <code>doanh_thu</code>. Viết có dấu và dấu cách vẫn chạy được nếu bọc trong dấu nháy ngược, nhưng rất dễ gõ sai.</p><p>Doanh thu trong bảng tính bằng nghìn đồng.</p></aside><div class="sl-col"><p>Khi giải thích cho người mới, tôi hay dùng hình ảnh tủ phiếu ở thư viện ngày xưa. Mỗi ngăn kéo là một <strong>bảng</strong>. Mỗi tấm phiếu là một <strong>dòng</strong>. Trên phiếu có những ô cố định như tên sách, tác giả, năm, đó là các <strong>cột</strong>. SQL là cách bạn nói với người thủ thư: "lấy cho tôi những phiếu có năm sau 1990, xếp theo tên tác giả".</p><figure class="sl-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Copyright_Card_Catalog_Drawer.jpg/1280px-Copyright_Card_Catalog_Drawer.jpg" alt="Một ngăn kéo phiếu bằng kim loại đặt trên bàn gỗ, bên trong xếp dày những tấm phiếu nhỏ 3 x 5 inch, có thẻ chia nhóm" width="1280" height="853" loading="lazy" data-is-external-image="true"><figcaption>Ngăn kéo phiếu tra cứu bản quyền ở Thư viện Quốc hội Mỹ. Trước năm 1978, mỗi bản ghi được chép tay lên một tấm phiếu 3 x 5 inch. Ảnh: Michael Holley (Swtpc6800), <a href="https://commons.wikimedia.org/wiki/File:Copyright_Card_Catalog_Drawer.jpg">Wikimedia Commons</a>, public domain.</figcaption></figure><p>Toàn bộ ví dụ trong bài chạy trên bảng dưới đây. Mười bốn đơn hàng của một cửa hàng bán cà phê, trà và bình giữ nhiệt trong tháng 11. Cửa hàng, khách, số liệu đều do tôi đặt ra để tập, không phải số của công ty nào.</p><div class="sl-tscroll" tabindex="0" role="region" aria-label="Bảng don_hang, 14 dòng giả định, cuộn ngang được"><table class="sl-data" id="sl-datatable"><thead><tr><th scope="col">ngay</th><th scope="col">kenh</th><th scope="col">san_pham</th><th scope="col">khach</th><th scope="col" class="sl-r">so_luong</th><th scope="col" class="sl-r">doanh_thu</th></tr></thead><tbody></tbody></table></div><p class="sl-hint">Trên điện thoại, vuốt ngang để xem hết cột.</p></div></div></div></section><section class="sl-sec" aria-labelledby="sl-h-3"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">6.120<small>nghìn đồng, tổng doanh thu<br>của 14 đơn giả định</small></p><div><p class="sl-n">03 / NĂM CÂU</p><h2 id="sl-h-3">Năm câu, mỗi câu trả lời một kiểu câu hỏi</h2></div></div><div class="sl-body"><aside class="sl-side"><p>Viết hoa từ khóa (<code>SELECT</code>, <code>WHERE</code>) chỉ để dễ đọc. Máy không phân biệt hoa thường ở từ khóa.</p><p>Chữ trong dấu nháy đơn như <code>'Shopee'</code> thì phải gõ đúng từng ký tự, kể cả dấu tiếng Việt.</p></aside><div class="sl-col"><p>Tôi xếp năm câu theo đúng thứ tự một người quản lý hay hỏi. Câu sau dựng trên câu trước, nên đọc lần lượt sẽ thấy nó chồng lên nhau thế nào.</p><ol class="sl-five"><li><p><span>01</span>Xem mặt dữ liệu trước đã</p><p>Việc đầu tiên khi mở một bảng lạ: nhìn vài dòng xem cột tên gì, ngày ghi kiểu gì, có ô trống không. <code>LIMIT</code> để không kéo cả triệu dòng về.</p><div class="sl-code"><div class="sl-cap"><span>câu 1</span><button type="button" class="sl-copy">Chép</button></div><pre><span class="sl-kw">SELECT</span> *
+<span class="sl-kw">FROM</span> don_hang
+<span class="sl-kw">LIMIT</span> 5;</pre></div><p class="sl-mini">Kết quả: <b>5 dòng đầu</b> của bảng, đủ mọi cột.</p></li><li><p><span>02</span>Lọc ra phần mình quan tâm</p><p><code>WHERE</code> là cái rây. Chỉ những dòng thỏa điều kiện mới lọt qua. Muốn ghép hai điều kiện thì dùng <code>AND</code>, chọn một trong hai thì dùng <code>OR</code>.</p><div class="sl-code"><div class="sl-cap"><span>câu 2</span><button type="button" class="sl-copy">Chép</button></div><pre><span class="sl-kw">SELECT</span> ngay, san_pham, doanh_thu
+<span class="sl-kw">FROM</span> don_hang
+<span class="sl-kw">WHERE</span> kenh = <span class="sl-str">'Shopee'</span> <span class="sl-kw">AND</span> doanh_thu >= 500;</pre></div><p class="sl-mini">Kết quả: <b>3 đơn</b>, ngày 05/11 (540), 11/11 (600) và 12/11 (840).</p></li><li><p><span>03</span>Cộng theo nhóm</p><p>Đây là câu tôi dùng nhiều nhất. <code>GROUP BY</code> gom các dòng cùng kênh vào một chồng, rồi <code>SUM</code>, <code>COUNT</code> tính trên từng chồng. Mọi cột trong <code>SELECT</code> mà không nằm trong hàm tính thì phải có mặt ở <code>GROUP BY</code>.</p><div class="sl-code"><div class="sl-cap"><span>câu 3</span><button type="button" class="sl-copy">Chép</button></div><pre><span class="sl-kw">SELECT</span> kenh,
+       <span class="sl-fn">COUNT</span>(*) <span class="sl-kw">AS</span> so_don,
+       <span class="sl-fn">SUM</span>(doanh_thu) <span class="sl-kw">AS</span> doanh_thu
+<span class="sl-kw">FROM</span> don_hang
+<span class="sl-kw">GROUP BY</span> kenh;</pre></div><p class="sl-mini">Kết quả: Cửa hàng <b>5 đơn, 2.400</b> · Website <b>4 đơn, 1.200</b> · Shopee <b>5 đơn, 2.520</b>.</p></li><li><p><span>04</span>Xếp hạng và lấy phần đầu</p><p><code>ORDER BY ... DESC</code> xếp từ lớn xuống nhỏ, rồi <code>LIMIT</code> cắt lấy mấy dòng đầu. Đây là cách viết câu "ba sản phẩm bán chạy nhất".</p><div class="sl-code"><div class="sl-cap"><span>câu 4</span><button type="button" class="sl-copy">Chép</button></div><pre><span class="sl-kw">SELECT</span> san_pham, <span class="sl-fn">SUM</span>(doanh_thu) <span class="sl-kw">AS</span> doanh_thu
+<span class="sl-kw">FROM</span> don_hang
+<span class="sl-kw">GROUP BY</span> san_pham
+<span class="sl-kw">ORDER BY</span> doanh_thu <span class="sl-kw">DESC</span>
+<span class="sl-kw">LIMIT</span> 3;</pre></div><p class="sl-mini">Kết quả: Cà phê hạt <b>2.520</b> · Bình giữ nhiệt <b>2.100</b> · Trà <b>1.500</b>.</p></li><li><p><span>05</span>Chỉ giữ những nhóm đủ điều kiện</p><p><code>WHERE</code> lọc từng dòng trước khi gom. <code>HAVING</code> lọc từng nhóm sau khi gom. Câu dưới tìm khách quay lại mua từ hai lần trở lên, một câu hỏi rất đáng hỏi mỗi tháng.</p><div class="sl-code"><div class="sl-cap"><span>câu 5</span><button type="button" class="sl-copy">Chép</button></div><pre><span class="sl-kw">SELECT</span> khach,
+       <span class="sl-fn">COUNT</span>(*) <span class="sl-kw">AS</span> so_don,
+       <span class="sl-fn">SUM</span>(doanh_thu) <span class="sl-kw">AS</span> tong_chi
+<span class="sl-kw">FROM</span> don_hang
+<span class="sl-kw">GROUP BY</span> khach
+<span class="sl-kw">HAVING</span> <span class="sl-fn">COUNT</span>(*) >= 2
+<span class="sl-kw">ORDER BY</span> so_don <span class="sl-kw">DESC</span>;</pre></div><p class="sl-mini">Kết quả: K01 <b>3 đơn, 990</b>, rồi K02, K03, K04 mỗi khách <b>2 đơn</b>. Bốn trong chín khách quay lại.</p></li></ol><figure class="sl-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/IBM_Type_80_Card_Sorter_at_CHM.jpg/1280px-IBM_Type_80_Card_Sorter_at_CHM.jpg" alt="Máy phân loại thẻ đục lỗ IBM Type 80 màu đen trong tủ kính bảo tàng, phía trước là dãy ngăn hứng thẻ xếp hàng ngang" width="1280" height="590" loading="lazy" data-is-external-image="true"><figcaption>Máy phân loại thẻ đục lỗ IBM Type 80 (1925) ở Bảo tàng Lịch sử Máy tính, California. Thẻ chạy qua máy rơi vào từng ngăn theo giá trị một cột, việc mà <code>GROUP BY</code> làm ngày nay. Ảnh: Tomwsulcer, <a href="https://commons.wikimedia.org/wiki/File:IBM_Type_80_Card_Sorter_at_CHM.jpg">Wikimedia Commons</a>, CC0.</figcaption></figure></div></div></div></section><section class="sl-sec" aria-labelledby="sl-h-4"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat" id="sl-labstat">3<small>dòng kết quả với lựa chọn<br>đang đặt bên dưới</small></p><div><p class="sl-n">04 / TỰ BẤM THỬ</p><h2 id="sl-h-4">Đổi câu hỏi, xem câu lệnh đổi theo</h2></div></div><div class="sl-col sl-indent"><p>Đọc năm câu xong mà chưa gõ thì rất nhanh quên. Máy nhỏ dưới đây chạy ngay trên trang, trên đúng 14 đơn giả định ở trên. Mỗi ô chọn tương ứng một mệnh đề. Bạn đổi lựa chọn, câu SQL, bảng kết quả và biểu đồ đổi theo, kèm câu <code>QUERY</code> tương đương nếu bạn muốn dán vào Google Sheets.</p></div><div class="sl-lab" id="sl-lab"><div class="sl-labhead"><span><b>máy dựng câu hỏi</b> · bảng don_hang</span><span id="sl-labcount">14 dòng</span></div><div class="sl-labgrid"><div class="sl-ctrl"><div><label for="sl-f-kenh"><b>WHERE</b>Lọc kênh</label> <select id="sl-f-kenh"><option value="">Tất cả kênh</option><option>Cửa hàng</option><option>Website</option><option>Shopee</option></select></div><div><label for="sl-f-group"><b>GROUP BY</b>Gom theo</label> <select id="sl-f-group"><option value="kenh">Kênh</option><option value="san_pham">Sản phẩm</option><option value="khach">Khách</option><option value="">Không gom (tính cả bảng)</option></select></div><div><label for="sl-f-do"><b>SELECT</b>Số đo</label> <select id="sl-f-do"><option value="sum">Tổng doanh thu</option><option value="count">Số đơn</option><option value="qty">Tổng số lượng</option><option value="dist">Số khách khác nhau</option></select></div><div><label for="sl-f-having"><b>HAVING</b>Giữ nhóm</label> <select id="sl-f-having"><option value="">Giữ mọi nhóm</option><option value="2">Nhóm có từ 2 đơn</option><option value="3">Nhóm có từ 3 đơn</option></select></div><div><label for="sl-f-order"><b>ORDER BY</b>Sắp xếp</label> <select id="sl-f-order"><option value="desc">Số đo giảm dần</option><option value="asc">Số đo tăng dần</option><option value="name">Theo tên nhóm</option></select></div><div><label for="sl-f-limit"><b>LIMIT</b>Lấy bao nhiêu dòng</label> <select id="sl-f-limit"><option value="">Tất cả</option><option value="3">3 dòng đầu</option><option value="1">1 dòng đầu</option></select></div></div><div class="sl-out"><pre id="sl-sql" aria-label="Câu SQL tương ứng"></pre><ol class="sl-flow" id="sl-flow" aria-label="Số dòng còn lại sau mỗi bước máy xử lý"></ol><div class="sl-bars" id="sl-bars" role="table" aria-label="Kết quả truy vấn" aria-live="polite"></div><div class="sl-sheet" id="sl-sheet"></div></div></div></div><p class="sl-hint">Dùng phím Tab để chuyển giữa các ô chọn, mũi tên lên xuống để đổi lựa chọn.</p></div></section><section class="sl-sec" aria-labelledby="sl-h-5"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">5<small>là vị trí của SELECT<br>trong thứ tự máy đọc</small></p><div><p class="sl-n">05 / CHỖ NGƯỜI MỚI HAY NHẦM</p><h2 id="sl-h-5">Mình viết từ trên xuống, máy đọc theo thứ tự khác</h2></div></div><div class="sl-col sl-indent"><p>Lỗi tôi thấy nhiều nhất ở người mới viết SQL là dùng tên cột tự đặt ở chỗ máy chưa biết tới. Ví dụ đặt <code>SUM(doanh_thu) AS tong</code> rồi viết <code>WHERE tong > 1000</code>. Máy báo không có cột nào tên <code>tong</code>.</p><p>Lý do: câu lệnh viết bắt đầu bằng <code>SELECT</code>, nhưng về mặt logic máy xử lý theo một thứ tự khác. Nó lấy bảng trước, lọc dòng, gom nhóm, lọc nhóm, rồi mới tới phần chọn cột và đặt tên, sau đó mới xếp và cắt. Bộ tối ưu bên trong có thể chạy khác đi để nhanh hơn, nhưng kết quả phải giống như đi theo thứ tự này.</p></div><ol class="sl-order" aria-label="Thứ tự xử lý logic của một câu SQL"><li><b>1 · FROM</b>lấy bảng nào</li><li><b>2 · WHERE</b>lọc từng dòng</li><li><b>3 · GROUP BY</b>gom thành nhóm</li><li><b>4 · HAVING</b>lọc từng nhóm</li><li class="sl-sel"><b>5 · SELECT</b>chọn cột, tính, đặt tên</li><li><b>6 · ORDER BY</b>sắp xếp</li><li><b>7 · LIMIT</b>cắt lấy mấy dòng</li></ol><div class="sl-col sl-indent" style="margin-top:1.4em"><p>Nhìn dải này thì nhiều thứ tự nhiên có lý. <code>WHERE</code> không lọc được theo tổng, vì lúc nó chạy chưa có nhóm nào. Muốn lọc theo tổng thì dùng <code>HAVING</code>. Còn <code>ORDER BY</code> đứng sau <code>SELECT</code> nên gọi được tên vừa đặt. Máy dựng câu hỏi ở phần trên hiện đúng thứ tự này: số dòng còn lại sau từng bước.</p></div></div></section><section class="sl-sec" aria-labelledby="sl-h-6"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">3<small>cái bẫy cho ra số trông rất đúng</small></p><div><p class="sl-n">06 / BẪY</p><h2 id="sl-h-6">Câu chạy được chưa chắc là câu đúng</h2></div></div><div class="sl-col sl-indent"><p>SQL có một tính cách khó chịu: nó hiếm khi báo lỗi khi bạn hỏi sai. Nó trả về một con số, gọn gàng, đúng định dạng. Ba chỗ dưới đây là nơi tôi hay bắt được số sai khi soát báo cáo, kể cả báo cáo của người đã làm lâu năm.</p></div><div class="sl-traps"><div class="sl-trap"><p class="sl-tn"><s>15</s>14</p><h3>Ô trống không được đếm</h3><p>Giả sử có đơn thứ 15 bị bỏ trống cột kênh. <code>COUNT(*)</code> đếm mọi dòng, ra 15. <code>COUNT(kenh)</code> bỏ qua ô trống (NULL), ra 14. <code>SUM</code>, <code>AVG</code> cũng bỏ qua NULL. Trước khi báo cáo, tôi luôn đếm xem mỗi cột quan trọng có bao nhiêu ô trống.</p></div><div class="sl-trap"><p class="sl-tn"><s>360</s>720</p><h3>Ghép bảng làm nhân đôi dòng</h3><p>Ghép bảng đơn hàng với bảng khuyến mãi bằng <code>JOIN</code>. Nếu đơn ngày 02/11 được áp hai mã, đơn đó xuất hiện hai lần, và doanh thu 360 bị cộng thành 720. Sau mỗi lần ghép, tôi so số dòng trước và sau. Số dòng tăng mà không giải thích được là có chuyện.</p></div><div class="sl-trap"><p class="sl-tn">?</p><h3>LIMIT mà không ORDER BY</h3><p>Không có <code>ORDER BY</code> thì thứ tự dòng trả về không được bảo đảm. <code>LIMIT 3</code> lúc đó lấy ba dòng bất kỳ, hôm nay khác hôm qua. Hỏi "ba cái lớn nhất" thì phải viết rõ sắp theo cột nào.</p></div></div></div></section><section class="sl-sec" aria-labelledby="sl-h-7"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">1 TB<small>dữ liệu được quét miễn phí mỗi tháng<br>trong BigQuery sandbox</small></p><div><p class="sl-n">07 / CHẠY Ở ĐÂU</p><h2 id="sl-h-7">Tập ngay trên bảng tính, lớn hơn thì sang BigQuery</h2></div></div><div class="sl-body"><aside class="sl-side"><p><strong>Google Sheets QUERY</strong> không có <code>FROM</code>, cột gọi bằng chữ cái <code>A</code>, <code>B</code>, <code>C</code>. Không có <code>HAVING</code> và không đếm khác nhau (<code>COUNT DISTINCT</code>).</p><p><strong>BigQuery sandbox</strong>: 10 GB lưu trữ, 1 TB truy vấn mỗi tháng, không cần thẻ tín dụng. Bảng tự hết hạn sau 60 ngày.</p></aside><div class="sl-col"><p>Bạn không cần cài gì để tập. Google Sheets có hàm <code>QUERY</code> nhận một câu gần giống SQL, dùng ngôn ngữ truy vấn của Google Visualization API. Dán bảng 14 đơn vào cột A tới F, dòng 1 là tiêu đề, rồi gõ vào một ô trống:</p><div class="sl-code"><div class="sl-cap"><span>Google Sheets</span><button type="button" class="sl-copy">Chép</button></div><pre>=<span class="sl-fn">QUERY</span>(A1:F15, <span class="sl-str">"select B, sum(F) group by B order by sum(F) desc"</span>, 1)</pre></div><p>Kết quả ra đúng câu 3 và câu 4 gộp lại. Điểm khác là không có <code>FROM</code>, vì vùng dữ liệu đã nằm ở tham số đầu, và cột gọi bằng chữ cái. Bảng tính của bạn để định dạng Việt Nam thì đổi dấu phẩy ngăn tham số thành dấu chấm phẩy.</p><p>Khi dữ liệu lên tới vài trăm nghìn dòng, bảng tính bắt đầu ì. Lúc đó nên chuyển sang BigQuery. Bản sandbox của Google cho dùng không cần thẻ tín dụng, giới hạn 10 GB lưu trữ và 1 TB dữ liệu quét mỗi tháng, quá đủ cho người tập. Đổi lại, bảng tạo trong sandbox tự xóa sau 60 ngày, và một số tính năng như sửa dữ liệu bằng lệnh hay nạp dữ liệu liên tục bị tắt. Hãy coi đó là bãi tập, dữ liệu gốc vẫn giữ ở chỗ khác.</p><p>Một mẹo nhỏ: BigQuery hiện ước lượng dung lượng sẽ quét ngay trước khi bạn bấm chạy. Thói quen tôi luôn dặn người trong đội: nhìn con số đó mỗi lần, và chỉ chọn những cột cần thay vì <code>SELECT *</code> trên bảng lớn.</p></div></div></div></section><section class="sl-sec" aria-labelledby="sl-h-8"><div class="sl-wrap"><div class="sl-sechead"><p class="sl-stat">1<small>con số tự tính tay<br>để đối chiếu với máy</small></p><div><p class="sl-n">08 / AI VIẾT, TÔI SOÁT</p><h2 id="sl-h-8">Nhờ AI viết câu lệnh, nhưng mình phải đọc được nó</h2></div></div><div class="sl-col sl-indent"><p>Bây giờ tôi cũng ít khi gõ câu SQL dài từ đầu. Tôi tả câu hỏi cho AI và để nó viết, rồi đọc lại. Vì đọc được SQL nên tôi thấy ngay chỗ nó lọc nhầm cột hay quên <code>ORDER BY</code>. Người không đọc được thì chỉ đang chép một con số mình không kiểm được. Đó là lý do tôi vẫn muốn người quản lý biết năm câu này, kể cả khi đã có AI viết hộ.</p><p>Lời nhắn tôi hay dùng, bạn chép về sửa tên cột cho khớp bảng của mình:</p><div class="sl-prompt">Bảng don_hang có các cột: ngay (DATE), kenh (STRING), san_pham (STRING), khach (STRING), so_luong (INT64), doanh_thu (INT64, nghìn đồng). Viết câu SQL cho BigQuery trả lời: tháng 11/2026, mỗi kênh có bao nhiêu khách mua từ 2 đơn trở lên? Yêu cầu: giải thích từng dòng bằng tiếng Việt; nói rõ cột nào có thể có NULL và câu lệnh xử lý thế nào; không dùng SELECT *.</div><p>Sau khi chạy, tôi làm một việc nhỏ mà tốn chưa tới hai phút: chọn một nhóm, tự đếm tay trên vài dòng hoặc lọc trong bảng tính, xem có khớp không. Ví dụ tổng ba kênh ở câu 3 phải bằng tổng cả bảng, 6.120. Lệch một đồng là quay lại đọc từng dòng.</p><p>Năm câu này không biến ai thành người làm dữ liệu. Nó giúp người quản lý hỏi câu thứ hai, thứ ba ngay lúc đang nghĩ, và mang tới đội dữ liệu những câu đáng hỏi hơn. Lần tới tôi sẽ viết về phần khó hơn một chút: ghép hai bảng mà không nhân đôi doanh thu.</p><p class="sl-end">Câu hỏi nhỏ thì tự hỏi, câu hỏi lớn thì mang theo câu lệnh mình đã thử để hỏi đội dữ liệu.</p><p class="sl-sign">- Một người quản lý dữ liệu, mong nhận ít câu hỏi nhỏ hơn và nhiều câu hỏi hay hơn.</p></div></div></section><footer class="sl-wrap"><div class="sl-src"><h2>Nguồn tham khảo</h2><ol><li>Donald D. Chamberlin, "50 Years of Queries", <em>Communications of the ACM</em>, 2024. <a href="https://cacm.acm.org/research/50-years-of-queries/">cacm.acm.org/research/50-years-of-queries</a></li><li>The Register, "Fifty years of SQL", 31/05/2024. <a href="https://www.theregister.com/2024/05/31/fifty_years_of_sql/">theregister.com/2024/05/31/fifty_years_of_sql</a></li><li>History of Information, "Donald Chamberlin &amp; Raymond Boyce Develop SEQUEL (SQL)". <a href="https://www.historyofinformation.com/detail.php?id=910">historyofinformation.com/detail.php?id=910</a></li><li>Wikipedia, "SQL" (mục lịch sử và chuẩn hóa ANSI 1986, ISO 1987). <a href="https://en.wikipedia.org/wiki/SQL">en.wikipedia.org/wiki/SQL</a></li><li>Stack Overflow, 2025 Developer Survey, mục Technology, Programming languages. <a href="https://survey.stackoverflow.co/2025/">survey.stackoverflow.co/2025</a></li><li>Stack Overflow, thông cáo báo chí về khảo sát 2025. <a href="https://stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey/">stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</a></li><li>Google Docs Editors Help, "QUERY function". <a href="https://support.google.com/docs/answer/3093343">support.google.com/docs/answer/3093343</a></li><li>Google for Developers, "Query Language Reference (Version 0.7)". <a href="https://developers.google.com/chart/interactive/docs/querylanguage">developers.google.com/chart/interactive/docs/querylanguage</a></li><li>Google Cloud, "Enable the BigQuery sandbox". <a href="https://cloud.google.com/bigquery/docs/sandbox">cloud.google.com/bigquery/docs/sandbox</a></li><li>Google Cloud Blog, "Query without a credit card: introducing BigQuery sandbox". <a href="https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox">cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox</a></li><li>Google Cloud, BigQuery "Aggregate function calls" (hàm tổng hợp bỏ qua NULL, trừ COUNT(*)). <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls">docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-function-calls</a></li><li>Google Cloud, BigQuery "Aggregate functions" (ví dụ COUNT(*) ra 6, COUNT(x) ra 5). <a href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions">docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions</a></li><li>PostgreSQL Documentation, "Sorting Rows (ORDER BY)". <a href="https://www.postgresql.org/docs/current/queries-order.html">postgresql.org/docs/current/queries-order.html</a></li><li>Lukas Eder, "A Beginner's Guide to the True Order of SQL Operations", jOOQ blog. <a href="https://blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations/">blog.jooq.org/a-beginners-guide-to-the-true-order-of-sql-operations</a></li><li>Julia Evans, "SQL queries don't start with SELECT", 2019. <a href="https://jvns.ca/blog/2019/10/03/sql-queries-don-t-start-with-select/">jvns.ca/blog/2019/10/03/sql-queries-don-t-start-with-select</a></li></ol><h3 style="margin-top:22px">Ghi chú</h3><p>Bảng 14 đơn hàng, cửa hàng, mã khách và mọi con số doanh thu trong bài là giả định để tập. Lý do đổi tên SEQUEL thành SQL được nhiều nguồn kể là vướng nhãn hiệu của một hãng máy bay Anh; một số nguồn chỉ ghi chung là vướng nhãn hiệu. Tỉ lệ dùng SQL trong khảo sát Stack Overflow 2025 là 58,6% theo trang kết quả, thông cáo báo chí làm tròn thành 59%; con số tính trên mọi người trả lời khảo sát, chủ yếu là lập trình viên. Giới hạn BigQuery sandbox kiểm theo tài liệu của Google ngày 03/12/2026, có thể thay đổi. Trang Stack Overflow và Google Sheets có thể cập nhật số liệu, nên khi trích lại hãy mở trang gốc.</p></div></footer></article><script>(function(){
+  var root=document.getElementById('sl-sql-cho-nguoi-quan-ly');if(!root)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D=[
+    ['2026-11-02','Cửa hàng','Cà phê hạt','K01',2,360],
+    ['2026-11-03','Website','Trà','K02',1,150],
+    ['2026-11-05','Shopee','Cà phê hạt','K03',3,540],
+    ['2026-11-06','Cửa hàng','Bình giữ nhiệt','K04',1,420],
+    ['2026-11-09','Website','Cà phê hạt','K01',1,180],
+    ['2026-11-11','Shopee','Trà','K05',4,600],
+    ['2026-11-12','Shopee','Bình giữ nhiệt','K06',2,840],
+    ['2026-11-15','Cửa hàng','Trà','K02',2,300],
+    ['2026-11-18','Website','Bình giữ nhiệt','K07',1,420],
+    ['2026-11-20','Shopee','Cà phê hạt','K03',2,360],
+    ['2026-11-22','Cửa hàng','Cà phê hạt','K08',5,900],
+    ['2026-11-25','Website','Trà','K01',3,450],
+    ['2026-11-27','Shopee','Cà phê hạt','K09',1,180],
+    ['2026-11-29','Cửa hàng','Bình giữ nhiệt','K04',1,420]
+  ];
+  var COL={ngay:0,kenh:1,san_pham:2,khach:3,so_luong:4,doanh_thu:5};
+  var LET={ngay:'A',kenh:'B',san_pham:'C',khach:'D',so_luong:'E',doanh_thu:'F'};
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'<').replace(/>/g,'>');}
+
+  /* bảng dữ liệu */
+  var tb=root.querySelector('#sl-datatable tbody');
+  if(tb){tb.innerHTML=D.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td class="sl-r">'+r[4]+'</td><td class="sl-r">'+fmt(r[5])+'</td></tr>';}).join('');}
+
+  /* nút chép */
+  root.querySelectorAll('.sl-copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var pre=b.closest('.sl-code').querySelector('pre');var t=pre.textContent;
+      var done=function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép';},1600);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){b.textContent='Chọn và chép tay';});}
+      else{b.textContent='Chọn và chép tay';}
+    });
+  });
+
+  /* hero: gõ câu lệnh */
+  var QT=[['kw','SELECT'],['t',' kenh, '],['fn','SUM'],['t','(doanh_thu) '],['kw','AS'],['t',' doanh_thu\n'],['kw','FROM'],['t',' don_hang\n'],['kw','WHERE'],['t',' ngay >= '],['str',"'2026-11-01'"],['t','\n'],['kw','GROUP BY'],['t',' kenh\n'],['kw','ORDER BY'],['t',' doanh_thu '],['kw','DESC'],['t',';']];
+  var qEl=root.querySelector('#sl-qtext'),res=root.querySelector('#sl-res'),timer=null;
+  function render(n){
+    var out='',left=n;
+    for(var i=0;i<QT.length&&left>0;i++){
+      var s=QT[i][1].slice(0,left);left-=s.length;
+      out+=QT[i][0]==='t'?esc(s):'<span class="sl-'+QT[i][0]+'">'+esc(s)+'</span>';
+    }
+    return out;
+  }
+  var total=QT.reduce(function(a,p){return a+p[1].length;},0);
+  function play(){
+    if(!qEl)return;clearTimeout(timer);res.classList.remove('sl-on');
+    if(reduce){qEl.innerHTML=render(total);res.classList.add('sl-on');return;}
+    var n=0;
+    (function step(){n+=2;qEl.innerHTML=render(n)+'<span class="sl-caret"></span>';
+      if(n<total){timer=setTimeout(step,32);}else{timer=setTimeout(function(){qEl.innerHTML=render(total);res.classList.add('sl-on');},420);}})();
+  }
+  var rp=root.querySelector('#sl-replay');if(rp)rp.addEventListener('click',play);
+  if('IntersectionObserver' in window&&qEl){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play();io.disconnect();}});},{threshold:.3});io.observe(qEl);
+  }else{play();}
+
+  /* máy dựng câu hỏi */
+  var f={kenh:root.querySelector('#sl-f-kenh'),group:root.querySelector('#sl-f-group'),dob:root.querySelector('#sl-f-do'),having:root.querySelector('#sl-f-having'),order:root.querySelector('#sl-f-order'),limit:root.querySelector('#sl-f-limit')};
+  var sqlEl=root.querySelector('#sl-sql'),flowEl=root.querySelector('#sl-flow'),barsEl=root.querySelector('#sl-bars'),sheetEl=root.querySelector('#sl-sheet'),statEl=root.querySelector('#sl-labstat'),cntEl=root.querySelector('#sl-labcount');
+  var MEAS={sum:{sql:'SUM(doanh_thu)',name:'doanh_thu',sh:'sum(F)'},count:{sql:'COUNT(*)',name:'so_don',sh:'count(A)'},qty:{sql:'SUM(so_luong)',name:'so_luong',sh:'sum(E)'},dist:{sql:'COUNT(DISTINCT khach)',name:'so_khach',sh:null}};
+  function k(s){return '<span class="sl-kw">'+s+'</span>';}
+  function fn(s){return s.replace(/^(SUM|COUNT)/,'<span class="sl-fn">$1</span>');}
+  function update(){
+    var kenh=f.kenh.value,g=f.group.value,m=MEAS[f.dob.value],hv=f.having.value,ord=f.order.value,lim=f.limit.value;
+    if(!g){f.having.disabled=true;f.order.disabled=true;f.limit.disabled=true;}else{f.having.disabled=false;f.order.disabled=false;f.limit.disabled=false;}
+    var rows=D.filter(function(r){return !kenh||r[1]===kenh;});
+    var groups={},order=[];
+    rows.forEach(function(r){var key=g?r[COL[g]]:'cả bảng';if(!groups[key]){groups[key]=[];order.push(key);}groups[key].push(r);});
+    var out=order.map(function(key){var rs=groups[key],v;
+      if(f.dob.value==='sum')v=rs.reduce(function(a,r){return a+r[5];},0);
+      else if(f.dob.value==='count')v=rs.length;
+      else if(f.dob.value==='qty')v=rs.reduce(function(a,r){return a+r[4];},0);
+      else{var s={};rs.forEach(function(r){s[r[3]]=1;});v=Object.keys(s).length;}
+      return {key:key,v:v,n:rs.length};});
+    var nGroups=out.length;
+    if(g&&hv){out=out.filter(function(o){return o.n>=+hv;});}
+    var nHaving=out.length;
+    if(g){
+      if(ord==='desc')out.sort(function(a,b){return b.v-a.v||String(a.key).localeCompare(b.key,'vi');});
+      else if(ord==='asc')out.sort(function(a,b){return a.v-b.v||String(a.key).localeCompare(b.key,'vi');});
+      else out.sort(function(a,b){return String(a.key).localeCompare(b.key,'vi');});
+      if(lim)out=out.slice(0,+lim);
+    }
+    /* SQL */
+    var L=[];
+    L.push(k('SELECT')+' '+(g?g+', ':'')+fn(m.sql)+' '+k('AS')+' '+m.name);
+    L.push(k('FROM')+' don_hang');
+    if(kenh)L.push(k('WHERE')+" kenh = <span class=\"sl-str\">'"+esc(kenh)+"'</span>");
+    if(g){
+      L.push(k('GROUP BY')+' '+g);
+      if(hv)L.push(k('HAVING')+' '+fn('COUNT(*)')+' >= '+hv);
+      L.push(k('ORDER BY')+' '+(ord==='name'?g:m.name+(ord==='desc'?' '+k('DESC'):'')));
+      if(lim)L.push(k('LIMIT')+' '+lim);
+    }
+    sqlEl.innerHTML=L.join('\n')+';';
+    /* luồng */
+    var st=[['FROM',D.length+' dòng',true],['WHERE',kenh?rows.length+' dòng':'bỏ qua',!!kenh],['GROUP BY',g?nGroups+' nhóm':'1 nhóm',true],['HAVING',g&&hv?nHaving+' nhóm':'bỏ qua',!!(g&&hv)],['SELECT','tính '+m.name,true],['ORDER BY',g?'xếp':'bỏ qua',!!g],['LIMIT',g&&lim?out.length+' dòng':'bỏ qua',!!(g&&lim)]];
+    flowEl.innerHTML=st.map(function(s){return '<li class="sl-'+(s[2]?'act':'off')+'"><b>'+s[0]+'</b> '+s[1]+'</li>';}).join('');
+    /* thanh */
+    var max=out.reduce(function(a,o){return Math.max(a,o.v);},0)||1;
+    if(!out.length){barsEl.innerHTML='<p class="sl-empty">Không còn nhóm nào thỏa điều kiện. Thử hạ ngưỡng HAVING.</p>';}
+    else{barsEl.innerHTML='<div class="sl-bar" role="row" style="color:var(--sl-mut);font-size:12px"><span role="columnheader">'+(g||'phạm vi')+'</span><span role="columnheader" aria-hidden="true"></span><span role="columnheader">'+m.name+'</span></div>'+out.map(function(o){return '<div class="sl-bar" role="row"><span role="cell">'+esc(o.key)+'</span><span role="cell" aria-hidden="true"><i style="width:'+(o.v/max*100).toFixed(1)+'%"></i></span><span role="cell">'+fmt(o.v)+'</span></div>';}).join('');}
+    statEl.firstChild.nodeValue=String(out.length);
+    cntEl.textContent=(kenh?rows.length+' / ':'')+D.length+' dòng';
+    /* Sheets */
+    if(!m.sh){sheetEl.innerHTML='<span class="sl-warn">Google Sheets QUERY không có COUNT(DISTINCT).</span> Trong bảng tính, dùng hàm COUNTUNIQUE hoặc UNIQUE thay cho phần này.';}
+    else if(g&&hv){sheetEl.innerHTML='<span class="sl-warn">Google Sheets QUERY không có HAVING.</span> Cách vòng: lồng hai QUERY, câu trong gom nhóm và đếm, câu ngoài lọc bằng where trên cột đếm.';}
+    else{
+      var s='select '+(g?LET[g]+', ':'')+m.sh;
+      if(kenh)s+=" where B = '"+kenh+"'";
+      if(g){s+=' group by '+LET[g];s+=' order by '+(ord==='name'?LET[g]:m.sh+(ord==='desc'?' desc':''));if(lim)s+=' limit '+lim;}
+      sheetEl.innerHTML='Câu tương đương trong Google Sheets (dữ liệu ở A1:F15):<code>=QUERY(A1:F15, "'+esc(s)+'", 1)</code>';
+    }
+  }
+  if(sqlEl){Object.keys(f).forEach(function(key){f[key].addEventListener('change',update);});update();}
+})();</script></div></div><footer class="content__footer"><div class="entry-wrapper"><p class="content__updated">This article was updated on tháng 12 10, 2026</p><div class="content__actions"><ul class="content__tag"><li><a href="https://notfullyet.com/tags/du-lieu-cong-nghe/">Data &amp; Tech</a></li></ul><div class="content__share"><button class="btn--icon content__share-button js-content__share-button"><svg width="20" height="20" aria-hidden="true"><use xlink:href="https://notfullyet.com/assets/svg/svg-map.svg#share"></use></svg> <span>Share It</span></button><div class="content__share-popup js-content__share-popup"></div></div></div><div class="content__bio bio"><div><h3 class="h4 bio__name"><a href="https://notfullyet.com/authors/viet-tran/" rel="author">thehill137</a></h3></div></div></div><nav class="content__nav"><div class="wrapper"><div class="content__nav-inner"><div class="content__nav-prev"><a href="https://notfullyet.com/huan-luyen-cha-me-tre-adhd.html" class="content__nav-link" rel="prev"><figure class="content__nav-image"><img src="https://notfullyet.com/media/posts/51/responsive/2026-12-02-huan-luyen-cha-me-tre-adhd-xs.webp" class="lazyload" loading="lazy" alt="Trẻ đang tập vận động tinh" height="900" width="900"></figure><div><span>Previous</span> Huấn luyện cha mẹ trẻ ADHD</div></a></div><div class="content__nav-next"><a href="https://notfullyet.com/cau-hoi-lon-cua-con-ai-co-biet-het-toan-bo-khong.html" class="content__nav-link" rel="next"><div><span>Next</span> Câu hỏi lớn của con - AI có biết hết toàn bộ không?</div><figure class="content__nav-image"><img src="https://notfullyet.com/media/posts/53/responsive/con-hoi-ai-co-biet-het-khong-xs.webp" class="lazyload" loading="lazy" alt="Các dãy kệ của thư viện ký túc xá Busey-Evans, Đại học Illinois, ảnh của C.E. Crane, 2013, University of Illinois Library, CC BY 2.0" height="900" width="900"></figure></a></div></div></div></nav></footer></article><div class="content__related related"><div class="wrapper"><h2 class="h4 related__title">You should also read:</h2><article class="feed__item feed__item--centered"><figure class="feed__image related__image"><img src="https://notfullyet.com/media/posts/28/nguoi-quan-ly-khong-biet-code-hoc-vibe-code-de-lam-gi.jpg" srcset="https://notfullyet.com/media/posts/28/responsive/nguoi-quan-ly-khong-biet-code-hoc-vibe-code-de-lam-gi-xs.webp 640w, https://notfullyet.com/media/posts/28/responsive/nguoi-quan-ly-khong-biet-code-hoc-vibe-code-de-lam-gi-sm.webp 768w, https://notfullyet.com/media/posts/28/responsive/nguoi-quan-ly-khong-biet-code-hoc-vibe-code-de-lam-gi-md.webp 1024w" sizes="(min-width: 600px) calc(4.38vw + 143px), 87.86vw" loading="lazy" height="900" width="1600" alt="Người quản lý không biết code học vibe code để làm gì"></figure><div class="feed__content"><header><div class="feed__meta"><a href="https://notfullyet.com/authors/viet-tran/" class="feed__author">thehill137</a> <time datetime="2026-11-25T22:32" class="feed__date">tháng 11 25, 2026</time></div><h3 class="feed__title"><a href="https://notfullyet.com/nguoi-quan-ly-khong-biet-code-hoc-vibe-code-de-lam-gi.html">Người quản lý không biết code học vibe code để làm gì</a></h3></header><div><p>Tôi không định thành lập trình viên. Vibe code giúp tôi hiểu vì sao một cái nút có thể tốn cả tuần, và biết hỏi đội kỹ thuật những câu đúng hơn.</p><a href="https://notfullyet.com/nguoi-quan-ly-khong-biet-code-hoc-vibe-code-de-lam-gi.html" class="readmore feed__readmore">Continue reading...</a></div></div></article></div></div></main><footer class="footer footer--glued"><div class="wrapper"><div class="footer__copyright"><p>Power with ❤️</p></div><button id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top"><svg width="20" height="20"><use xlink:href="https://notfullyet.com/assets/svg/svg-map.svg#toparrow"/></svg></button></div></footer><script defer="defer" src="https://notfullyet.com/assets/js/scripts.min.js?v&#x3D;ffcbea6c02c8178d10092962b235a5b0"></script><script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script><script>var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }</script></body></html>
